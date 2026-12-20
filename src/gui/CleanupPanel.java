@@ -167,7 +167,6 @@ public class CleanupPanel extends JPanel {
         repaint();
     }
 
-    // ---------- ACTIONS ----------
 
     private void assignCleanup() {
         if (!authManager.isManager()) {
@@ -241,7 +240,7 @@ public class CleanupPanel extends JPanel {
         }
     }
 
-    // ---------- DATA ----------
+    
 
     private void reloadAvailableTeams() {
         cbTeam.removeAllItems();

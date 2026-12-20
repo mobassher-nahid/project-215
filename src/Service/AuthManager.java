@@ -19,7 +19,7 @@ public class AuthManager {
     private String currentUserID;
     private String currentUsername;
 
-    // ---------- LOGIN ----------
+    
 
     // Manager login
     public boolean loginManager(String username, String password) {
@@ -90,7 +90,6 @@ public class AuthManager {
         return false;
     }
 
-    // ---------- SESSION ----------
 
     private void setSession(String role, String userID, String username) {
         isAuthenticated = true;
@@ -99,7 +98,6 @@ public class AuthManager {
         currentUsername = username;
     }
 
-    // Username/password null ba empty hole false
     private boolean isInputOk(String username, String password) {
         return username != null
                 && password != null
@@ -114,7 +112,6 @@ public class AuthManager {
         currentUsername = null;
     }
 
-    // ---------- GETTERS ----------
 
     public boolean isAuthenticated() {
         return isAuthenticated;

@@ -15,7 +15,7 @@ public class TeamManager {
         this.fileManager = new FileManager();
     }
 
-    // Add new Cleaning Team with login credentials
+ 
     public boolean addTeam(String teamName, String contactNumber,
             String assignedWard, String username, String password) {
 
@@ -51,7 +51,7 @@ public class TeamManager {
         return fileManager.saveTeam(team);
     }
 
-    // Check duplicate username
+    
     public boolean isUsernameExists(String username) {
 
         if (username == null) {
@@ -71,12 +71,12 @@ public class TeamManager {
         return false;
     }
 
-    // Get all Teams
+
     public List<CleaningTeam> getAllTeams() {
         return fileManager.readTeams();
     }
 
-    // Get Team by ID
+ 
     public CleaningTeam getTeamByID(String teamID) {
 
         if (teamID == null || teamID.trim().isEmpty()) {
@@ -93,7 +93,7 @@ public class TeamManager {
         return null;
     }
 
-    // Get available Teams
+ 
     public List<CleaningTeam> getAvailableTeams() {
 
         List<CleaningTeam> availableTeams = new ArrayList<>();
@@ -108,7 +108,7 @@ public class TeamManager {
         return availableTeams;
     }
 
-    // Update Team information
+  
     public boolean updateTeam(String teamID, String teamName,
             String contactNumber, String assignedWard) {
 
@@ -142,7 +142,7 @@ public class TeamManager {
         return false;
     }
 
-    // Set Team availability
+   
     public boolean setAvailability(String teamID,
             boolean available) throws TaskException {
 
@@ -179,7 +179,7 @@ public class TeamManager {
         return false;
     }
 
-    // Delete Team
+
     public boolean deleteTeam(String teamID) throws TaskException {
 
         if (teamID == null || teamID.trim().isEmpty()) {
@@ -213,7 +213,7 @@ public class TeamManager {
         return false;
     }
 
-    // Check active task
+  
     private boolean hasActiveTask(String identifier) {
 
         if (identifier == null || identifier.trim().isEmpty()) {
@@ -243,7 +243,6 @@ public class TeamManager {
         return false;
     }
 
-    // Validate text fields
     private boolean isTextOk(String text) {
 
         return text != null

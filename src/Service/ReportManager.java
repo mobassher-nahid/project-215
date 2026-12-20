@@ -5,11 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 import model.Report;
 
-// ReportManager handles the rules for reports.
-// The GUI calls this class, and this class calls FileManager to read/save data.
+
 public class ReportManager {
 
-    // Proposed values (team can change these)
+  
     public static final String STATUS_PENDING_REVIEW = "PENDING_REVIEW";
     public static final String PRIORITY_NOT_SET = "NOT_SET";
     public static final String PRIORITY_LOW = "LOW";
@@ -18,10 +17,10 @@ public class ReportManager {
 
     private FileManager fileManager = new FileManager();
 
-    // ---------- CREATE ----------
+ 
 
     public Report createReport(String location, String area, String description, String reportedBy) {
-        // Check every input first
+       
         if (!isTextOk(location) || !isTextOk(area) || !isTextOk(description) || !isTextOk(reportedBy)) {
             throw new IllegalArgumentException("Fields cannot be empty or contain commas.");
         }
@@ -34,13 +33,13 @@ public class ReportManager {
         return report;
     }
 
-    // ---------- READ ----------
+
 
     public List<Report> getAllReports() {
         return fileManager.readReports();
     }
 
-    // Returns the report with this ID, or null if not found
+ 
     public Report getReportById(String reportID) {
         List<Report> reports = getAllReports();
         for (Report r : reports) {
@@ -51,9 +50,9 @@ public class ReportManager {
         return null;
     }
 
-    // ---------- SEARCH ----------
 
-    // Finds reports whose area contains the given text (ignores capital/small letters)
+
+  
     public List<Report> searchReportsByArea(String area) {
         List<Report> result = new ArrayList<>();
         if (area == null) {
@@ -69,9 +68,7 @@ public class ReportManager {
         return result;
     }
 
-    // ---------- FILTER ----------
 
-    // Give "" (empty) for status or priority if you do not want to filter by it
     public List<Report> filterReports(String status, String priority) {
         List<Report> result = new ArrayList<>();
 
@@ -87,7 +84,7 @@ public class ReportManager {
         return result;
     }
 
-    // ---------- UPDATE ----------
+  
 
     public boolean updateReport(String reportID, String location, String area, String description) {
         if (!isTextOk(location) || !isTextOk(area) || !isTextOk(description)) {
@@ -101,7 +98,7 @@ public class ReportManager {
                 return fileManager.updateReports(reports);
             }
         }
-        return false; // report not found
+        return false;
     }
 
     public boolean updatePriority(String reportID, String priority) {
@@ -119,7 +116,7 @@ public class ReportManager {
         return false;
     }
 
-    // TaskManager will use this later to keep report status updated
+
     public boolean updateStatus(String reportID, String newStatus) {
         if (!isTextOk(newStatus)) {
             throw new IllegalArgumentException("Status cannot be empty or contain commas.");
@@ -148,9 +145,7 @@ public class ReportManager {
         return false;
     }
 
-    // ---------- HELPER ----------
-
-    // Text is OK if it is not empty and has no comma (because reports.txt uses commas)
+    
     private boolean isTextOk(String text) {
         if (text == null || text.trim().isEmpty()) {
             return false;

@@ -118,7 +118,6 @@ public class MainFrame extends JFrame {
         return side;
     }
 
-    // Which role can open which screen
     private boolean canAccess(String name) {
         return switch (name) {
             case "DASHBOARD", "TEAM", "HISTORY" -> authManager.isManager();

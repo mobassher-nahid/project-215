@@ -58,7 +58,7 @@ public class InspectorManager {
         saveAllInspectors();
     }
 
-    // Check duplicate username
+    
     public boolean isUsernameExists(String username) {
 
         if (username == null) {
@@ -77,7 +77,7 @@ public class InspectorManager {
         return false;
     }
 
-    // Get Inspector by ID
+    
     public Inspector getInspectorByID(String inspectorID) {
 
         if (inspectorID == null) {
@@ -96,12 +96,12 @@ public class InspectorManager {
         return null;
     }
 
-    // Get all Inspectors
+    
     public List<Inspector> getAllInspectors() {
         return new ArrayList<>(inspectors);
     }
 
-    // Get available Inspectors
+    
     public List<Inspector> getAvailableInspectors() {
 
         List<Inspector> available = new ArrayList<>();
@@ -116,7 +116,7 @@ public class InspectorManager {
         return available;
     }
 
-    // Update Inspector information
+
     public boolean updateInspector(String inspectorID,
             String name, String phone,
             String assignedWard, boolean available) {
@@ -146,7 +146,7 @@ public class InspectorManager {
         return true;
     }
 
-    // Set Inspector availability
+    
     public void setAvailability(String inspectorID, boolean available) {
 
         Inspector inspector = getInspectorByID(inspectorID);
@@ -157,7 +157,7 @@ public class InspectorManager {
         }
     }
 
-    // Delete Inspector
+    
     public void deleteInspector(String inspectorID) throws TaskException {
 
         Inspector inspector = getInspectorByID(inspectorID);
@@ -190,12 +190,12 @@ public class InspectorManager {
         saveAllInspectors();
     }
 
-    // Save all Inspectors
+ 
     public void saveAllInspectors() {
         fileManager.updateInspector(inspectors);
     }
 
-    // Load all Inspectors
+   
     public void loadAllInspectors() {
 
         List<Inspector> loaded = fileManager.readInspector();
@@ -205,7 +205,7 @@ public class InspectorManager {
                 : new ArrayList<>();
     }
 
-    // Validate text fields
+    
     private boolean isTextOk(String text) {
 
         return text != null
